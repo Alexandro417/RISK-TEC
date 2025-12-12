@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/RISK-TEC/static/css/main.a1d91419.css",
+    "main.js": "/RISK-TEC/static/js/main.240353fc.js",
+    "static/js/453.d7446e4a.chunk.js": "/RISK-TEC/static/js/453.d7446e4a.chunk.js",
+    "static/media/login.png": "/RISK-TEC/static/media/login.2803c0e518c18241d94a.png",
+    "index.html": "/RISK-TEC/index.html",
+    "main.a1d91419.css.map": "/RISK-TEC/static/css/main.a1d91419.css.map",
+    "main.240353fc.js.map": "/RISK-TEC/static/js/main.240353fc.js.map",
+    "453.d7446e4a.chunk.js.map": "/RISK-TEC/static/js/453.d7446e4a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.a1d91419.css",
+    "static/js/main.240353fc.js"
+  ]
+}
