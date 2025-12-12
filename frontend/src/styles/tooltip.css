@@ -1,0 +1,19 @@
+.tooltip-custom {
+  position: absolute;
+  left: 75px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e293b;
+  padding: 6px 10px;
+  color: white;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+.nav-item:hover .tooltip-custom {
+  opacity: 1;
+}

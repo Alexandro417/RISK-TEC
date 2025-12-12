@@ -1,0 +1,156 @@
+/* ============================================
+   ESTILO GLOBAL PARA TABLAS RISKTEC
+   ============================================ */
+
+.risktec-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  padding: 0;
+}
+
+/* ============================================
+   TABLA
+   ============================================ */
+
+.risktec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   ENCABEZADOS
+   ============================================ */
+
+.risktec-table thead {
+  background: #0f172a; /* azul oscuro corporativo */
+  color: white;
+}
+
+.risktec-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   FILAS
+   ============================================ */
+
+.risktec-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background 0.2s ease-in-out;
+}
+
+.risktec-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.risktec-table td {
+  padding: 14px 16px;
+  color: #334155;
+  vertical-align: middle;
+}
+
+/* ============================================
+   ESTILOS PARA ESTADO / BADGES
+   ============================================ */
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge-pendiente {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-validada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-rechazada {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-auditoria {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+/* ============================================
+   ACCIONES (BOTONES)
+   ============================================ */
+
+.btn-table-action {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-view {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-view:hover {
+  background: #1e40af;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #b91c1c;
+}
+
+/* ============================================
+   PAGINACIÓN (Opcional)
+   ============================================ */
+
+.table-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0 0 14px 14px;
+}
+
+.table-pagination button {
+  padding: 6px 12px;
+  background: #0f172a;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.table-pagination button:hover {
+  background: #1e293b;
+}
+
+.table-pagination span {
+  font-size: 0.85rem;
+  color: #475569;
+}

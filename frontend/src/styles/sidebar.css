@@ -1,0 +1,132 @@
+/* === SIDEBAR BASE === */
+.sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  width: 240px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 18px 14px;
+  border-right: 1px solid #334155;
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+  overflow: hidden; 
+}
+
+/* === MODO MOBILE === */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* === MODO COLAPSADO (ESCRITORIO) === */
+.sidebar.collapsed {
+  width: 70px !important;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Ocultar texto de links */
+.sidebar.collapsed .link-item span {
+  display: none;
+}
+
+/* Ocultar título */
+.sidebar.collapsed .sidebar-header h4 {
+  display: none;
+}
+
+/* Centrar iconos cuando está colapsado */
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+}
+
+/* === HEADER === */
+.sidebar-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #334155;
+}
+
+/* === BOTÓN CERRAR EN MOBILE === */
+.btn-close-sidebar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* === LINKS === */
+.link-item {
+  color: #cbd5e1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: all 0.2s ease-in-out;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.link-item:hover {
+  background: #334155;
+  color: white;
+  transform: translateX(4px);
+}
+
+/* === LINK ACTIVO (OPCIÓN 1 – Azul corporativo fuerte) === */
+.nav-link.active {
+  background: #3b82f6 !important;     /* Azul vivo y visible */
+  color: #ffffff !important;           /* Texto blanco */
+  font-weight: 600;
+  border-radius: 10px;
+  transform: translateX(4px);
+  box-shadow: 0px 0px 10px rgba(59, 130, 246, 0.45);
+  border-left: 4px solid #1d4ed8;      /* Detalle estético corporativo */
+}
+
+
+/* === FOOTER === */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #334155;
+}
+
+/* === BOTÓN FLOTANTE PARA ABRIR SIDEBAR EN ESCRITORIO === */
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  background: #0f172a;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  z-index: 1100;
+  transition: background 0.3s;
+}
+
+.sidebar-toggle-btn:hover {
+  background: #1e293b;
+}
+.sidebar-toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #2563eb66;
+}
+.sidebar-toggle-btn-internal {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.sidebar-toggle-btn-internal:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

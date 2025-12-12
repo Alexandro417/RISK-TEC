@@ -1,0 +1,28 @@
+.topbar {
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  background-color: #1e293b;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+.topbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+}
