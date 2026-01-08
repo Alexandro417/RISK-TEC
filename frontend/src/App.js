@@ -1,41 +1,50 @@
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 
-/* Auth */
+/* ======================
+   AUTH
+====================== */
 import LoginPage from "./pages/login/LoginPage.jsx";
 import RegisterPage from "./pages/register/RegisterPage.jsx";
 
-/* Cuadrillas (ADMIN) */
+/* ======================
+   LAYOUTS
+====================== */
+import AdminLayout from "./layouts/AdminLayout.jsx";
+import UserLayout from "./layouts/UserLayout.jsx";
+import CuadrillaLayout from "./layouts/CuadrillaLayout.jsx";
+
+/* ======================
+   ADMIN – CORE
+====================== */
+import AdminHome from "./pages/admin/AdminHome.jsx";
+import UsersPage from "./pages/admin/UsersPage.jsx";
+import PerfilPage from "./pages/admin/PerfilPage.jsx";
+import ChangePasswordPage from "./pages/admin/ChangePasswordPage.jsx";
+
+/* ======================
+   ADMIN – CUADRILLAS
+====================== */
 import CuadrillasPage from "./pages/admin/CuadrillasPage.jsx";
 import NuevaCuadrillaPage from "./pages/admin/NuevaCuadrillaPage.jsx";
 import DetalleCuadrillaPage from "./pages/admin/DetallesCuadrillaPage.jsx";
 import EditarCuadrillaPage from "./pages/admin/EditarCuadrillaPage.jsx";
 
-/* Cuadrilla Panel */
-import CuadrillaLayout from "./layouts/CuadrillaLayout.jsx";
-import PanelCuadrilla from "./pages/cuadrilla/PanelCuadrilla.jsx";
-import ReportesAsignados from "./pages/cuadrilla/ReportesAsignados.jsx";
-import ReporteDetalleCuadrilla from "./pages/cuadrilla/ReporteDetalleCuadrilla.jsx";
-import EvidenciasPage from "./pages/cuadrilla/EvidenciasPage.jsx";
-import EvidenciaDetallePage from "./pages/cuadrilla/EvidenciaDetallePage.jsx";
-import HistorialTrabajoPage from "./pages/cuadrilla/HistorialTrabajoPage.jsx";
-import PerfilCuadrilla from "./pages/cuadrilla/PerfilCuadrilla.jsx";
+/* ======================
+   ADMIN – EVIDENCIAS
+====================== */
+import AdminEvidenciaPage from "./pages/admin/AdminEvidenciaPage.jsx";
+import AdminEvidenciaDetalle from "./pages/admin/AdminEvidenciaDetalle.jsx";
 
-/* Perfil Admin */
-import PerfilPage from "./pages/admin/PerfilPage.jsx";
-import ChangePasswordPage from "./pages/admin/ChangePasswordPage.jsx";
+/* ======================
+   ADMIN – GIS (🔥 CORAZÓN)
+====================== */
+import GISDashboard from "./pages/admin/gis/GISDashboard.jsx";
+import BuildingPanelPage from "./pages/admin/gis/BuildingPanelPage.jsx";
 
-/* General */
-import Dashboard from "./pages/Dashboard.jsx";
-import ReportesPage from "./pages/ReportesPage.jsx";
-
-/* Layouts */
-import AdminLayout from "./layouts/AdminLayout.jsx";
-import UserLayout from "./layouts/UserLayout.jsx";
-
-/* Admin Pages */
-import AdminHome from "./pages/admin/AdminHome.jsx";
-import UsersPage from "./pages/admin/UsersPage.jsx";
+/* ======================
+   ADMIN – OTROS MÓDULOS
+====================== */
 import BuildingsPage from "./pages/admin/BuildingsPage.jsx";
 import StatsPage from "./pages/admin/StatsPage.jsx";
 import AuditoriasPage from "./pages/admin/AuditoriasPage.jsx";
@@ -49,17 +58,29 @@ import CostosPage from "./pages/admin/CostosPage.jsx";
 import BitacorasPage from "./pages/admin/BitacorasPage.jsx";
 import DocumentosPage from "./pages/admin/DocumentosPage.jsx";
 
-/* Evidence Admin */
-import AdminEvidenciaPage from "./pages/admin/AdminEvidenciaPage.jsx";
-import AdminEvidenciaDetalle from "./pages/admin/AdminEvidenciaDetalle.jsx";
-
-/* User Pages */
+/* ======================
+   USER
+====================== */
 import UserHome from "./pages/user/UserHome.jsx";
 import MyReports from "./pages/user/MyReports.jsx";
 import NewReport from "./pages/user/NewReport.jsx";
 import GuidesPage from "./pages/user/GuidesPage.jsx";
 import ProfilePage from "./pages/user/ProfilePage.jsx";
 
+/* ======================
+   CUADRILLA
+====================== */
+import PanelCuadrilla from "./pages/cuadrilla/PanelCuadrilla.jsx";
+import ReportesAsignados from "./pages/cuadrilla/ReportesAsignados.jsx";
+import ReporteDetalleCuadrilla from "./pages/cuadrilla/ReporteDetalleCuadrilla.jsx";
+import EvidenciasPage from "./pages/cuadrilla/EvidenciasPage.jsx";
+import EvidenciaDetallePage from "./pages/cuadrilla/EvidenciaDetallePage.jsx";
+import HistorialTrabajoPage from "./pages/cuadrilla/HistorialTrabajoPage.jsx";
+import PerfilCuadrilla from "./pages/cuadrilla/PerfilCuadrilla.jsx";
+
+/* ======================
+   GLOBAL
+====================== */
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
@@ -68,22 +89,24 @@ function App() {
     <>
       <Routes>
 
-        {/* PUBLIC */}
+        {/* ======================
+            PUBLIC
+        ====================== */}
         <Route path="/" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        {/* GENERAL */}
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/reports" element={<ReportesPage />} />
-
-        {/* ==================================================
-                      PANEL ADMIN (LAYOUT ADMIN)
-           ================================================== */}
+        {/* ======================
+            ADMIN PANEL
+        ====================== */}
         <Route path="/admin" element={<AdminLayout />}>
 
-          {/* INDEX */}
+          {/* HOME */}
           <Route index element={<AdminHome />} />
           <Route path="home" element={<AdminHome />} />
+
+          {/* 🔥 GIS DASHBOARD */}
+          <Route path="gis" element={<GISDashboard />} />
+          <Route path="gis/edificio/:id" element={<BuildingPanelPage />} />
 
           {/* CUADRILLAS */}
           <Route path="cuadrillas" element={<CuadrillasPage />} />
@@ -91,18 +114,18 @@ function App() {
           <Route path="cuadrillas/:id" element={<DetalleCuadrillaPage />} />
           <Route path="cuadrillas/:id/editar" element={<EditarCuadrillaPage />} />
 
-          {/* EVIDENCIAS ADMIN */}
+          {/* EVIDENCIAS */}
           <Route path="evidencias" element={<AdminEvidenciaPage />} />
           <Route path="evidencias/pendientes" element={<AdminEvidenciaPage filter="pendientes" />} />
           <Route path="evidencias/validadas" element={<AdminEvidenciaPage filter="validadas" />} />
           <Route path="evidencias/auditoria" element={<AdminEvidenciaPage filter="auditoria" />} />
           <Route path="evidencias/:id" element={<AdminEvidenciaDetalle />} />
 
-          {/* PERFIL ADMIN */}
+          {/* PERFIL */}
           <Route path="perfil" element={<PerfilPage />} />
           <Route path="change-password" element={<ChangePasswordPage />} />
 
-          {/* MÓDULOS ADMIN */}
+          {/* MÓDULOS */}
           <Route path="users" element={<UsersPage />} />
           <Route path="buildings" element={<BuildingsPage />} />
           <Route path="estadisticas" element={<StatsPage />} />
@@ -119,48 +142,35 @@ function App() {
 
         </Route>
 
-        {/* ==================================================
-                        PANEL DE USUARIO GENERAL
-           ================================================== */}
+        {/* ======================
+            USER PANEL
+        ====================== */}
         <Route path="/user" element={<UserLayout />}>
-
           <Route index element={<UserHome />} />
           <Route path="mis-reportes" element={<MyReports />} />
           <Route path="nuevo-reporte" element={<NewReport />} />
           <Route path="guias" element={<GuidesPage />} />
           <Route path="perfil" element={<ProfilePage />} />
-
         </Route>
 
-        {/* ==================================================
-                        PANEL CUADRILLA
-           ================================================== */}
+        {/* ======================
+            CUADRILLA PANEL
+        ====================== */}
         <Route path="/cuadrilla" element={<CuadrillaLayout />}>
-
           <Route index element={<PanelCuadrilla />} />
           <Route path="home" element={<PanelCuadrilla />} />
-
-          {/* REPORTES */}
           <Route path="reportes" element={<ReportesAsignados />} />
           <Route path="reportes/:id" element={<ReporteDetalleCuadrilla />} />
-
-          {/* EVIDENCIAS */}
           <Route path="evidencias" element={<EvidenciasPage />} />
           <Route path="evidencias/:id" element={<EvidenciaDetallePage />} />
-
-          {/* HISTORIAL */}
           <Route path="historial" element={<HistorialTrabajoPage />} />
-
-          {/* PERFIL */}
           <Route path="perfil" element={<PerfilCuadrilla />} />
-
         </Route>
 
       </Routes>
 
       {/* TOAST GLOBAL */}
       <Toaster position="top-right" richColors closeButton />
-
     </>
   );
 }

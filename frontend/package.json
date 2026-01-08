@@ -1,6 +1,6 @@
 {
  "homepage": "https://alexandro417.github.io/RISK-TEC",
- "name": "frontend",
+ "name": "risk-tec-app",
  "version": "1.0.0",
  "private": true,
  "dependencies": {
